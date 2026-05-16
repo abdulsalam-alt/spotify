@@ -1,0 +1,174 @@
+/* Import the Ubuntu font family safely from Google Fonts */
+@import url('https://googleapis.com');
+
+body {
+    background-color: #121212;
+    color: white;
+    font-family: 'Ubuntu', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Navigation Layout */
+nav {
+    display: flex;
+    align-items: center;
+    background-color: black;
+    height: 60px;
+    padding: 0 20px;
+}
+
+nav ul {
+    display: flex;
+    list-style-type: none;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    padding: 0 15px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+nav ul li:hover {
+    color: #1db954;
+    /* Spotify Green */
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+.brand img {
+    width: 40px;
+    padding: 0 8px;
+}
+
+/* Main Main Container Workspace Workspace */
+.container {
+    min-height: 72vh;
+    background-color: #1c1c1c;
+    width: 70%;
+    margin: 23px auto;
+    border-radius: 12px;
+    padding: 34px;
+    box-sizing: border-box;
+}
+
+.songItemContainer {
+    margin-top: 25px;
+}
+
+/* Individual Row Layout Structure */
+.songItem {
+    height: 50px;
+    display: flex;
+    background-color: #282828;
+    color: white;
+    margin: 12px 0;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 34px;
+    padding: 0 20px;
+    transition: background-color 0.2s ease;
+}
+
+.songItem:hover {
+    background-color: #3e3e3e;
+}
+
+/* Prevents album cover thumbnails from distorting or squishing */
+.songItem img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Row Play Buttons Offline Presentation Rules */
+.songItemPlay {
+    cursor: pointer;
+    font-size: 1.3rem;
+    padding: 0 5px;
+    display: inline-block;
+    user-select: none;
+    transition: transform 0.1s ease, color 0.2s ease;
+}
+
+.songItemPlay:hover {
+    color: #1db954;
+    transform: scale(1.2);
+}
+
+/* Sticky Playback Bottom Deck */
+.bottom {
+    position: sticky;
+    bottom: 0;
+    height: 130px;
+    background-color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    flex-direction: column;
+    z-index: 100;
+}
+
+#myProgressBar {
+    width: 80vw;
+    cursor: pointer;
+    margin-bottom: 15px;
+    accent-color: #1db954;
+    /* Colors the progress knob Spotify Green */
+}
+
+.icons {
+    margin-top: 14px;
+}
+
+/* Bottom Control Media Deck Icons styling */
+.ctrlBtn {
+    cursor: pointer;
+    font-size: 2.2rem;
+    margin: 0 20px;
+    display: inline-block;
+    user-select: none;
+    transition: transform 0.1s ease, color 0.2s ease;
+}
+
+.ctrlBtn:hover {
+    color: #1db954;
+    transform: scale(1.1);
+}
+
+/* Currently Playing Track Context Panel Layout */
+.songInfo {
+    position: absolute;
+    left: 10vw;
+    display: flex;
+    align-items: center;
+}
+
+.songInfo img {
+    opacity: 0;
+    transition: opacity 0.4s ease-in;
+    margin-right: 15px;
+}
+
+/* Responsive Adaptive Viewports Media Breaks */
+@media only screen and (max-width: 1100px) {
+    .container {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .songInfo {
+        position: static;
+        margin-top: 10px;
+    }
+}
